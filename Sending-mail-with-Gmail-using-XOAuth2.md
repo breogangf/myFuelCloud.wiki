@@ -45,37 +45,37 @@ You can get your refresh token.
 Step5 : Write down a snippet
 Finally, it's time to write a code with node.js.
 
-var nodemailer = require("nodemailer");
+`var nodemailer = require("nodemailer");`
 
-var smtpTransport = nodemailer.createTransport("SMTP", {
-  service: "Gmail",
-  auth: {
-    XOAuth2: {
-      user: "your_email_address@gmail.com", // Your gmail address.
-                                            // Not @developer.gserviceaccount.com
-      clientId: "your_client_id",
-      clientSecret: "your_client_secret",
-      refreshToken: "your_refresh_token"
-    }
-  }
-});
+`var smtpTransport = nodemailer.createTransport("SMTP", {`
+  `service: "Gmail",`
+  `auth: {`
+    `XOAuth2: {`
+      `user: "your_email_address@gmail.com", // Your gmail address.`
+                                            `// Not @developer.gserviceaccount.com`
+      `clientId: "your_client_id",`
+      `clientSecret: "your_client_secret",`
+      `refreshToken: "your_refresh_token"`
+    `}`
+  `}`
+`});`
 
-var mailOptions = {
-  from: "your_email_address@gmail.com",
-  to: "my_another_email_address@gmail.com",
-  subject: "Hello",
-  generateTextFromHTML: true,
-  html: "<b>Hello world</b>"
-};
+`var mailOptions = {`
+  `from: "your_email_address@gmail.com",`
+  `to: "my_another_email_address@gmail.com",`
+  `subject: "Hello",`
+  `generateTextFromHTML: true,`
+  `html: "<b>Hello world</b>"`
+`};`
 
-smtpTransport.sendMail(mailOptions, function(error, response) {
-  if (error) {
-    console.log(error);
-  } else {
-    console.log(response);
-  }
-  smtpTransport.close();
-});
+`smtpTransport.sendMail(mailOptions, function(error, response) {`
+  `if (error) {`
+    `console.log(error);`
+  `} else {`
+    `console.log(response);`
+  `}`
+  `smtpTransport.close();`
+`});`
 
 Copy above snippet, then change identifications and save the code into a file.
 
